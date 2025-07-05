@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Blog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 50px;
+    }
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    textarea {
+      height: 150px;
+      resize: vertical;
+    }
+    button {
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+<%- include('partials/navbar') %>
+  <form action="/blog/add-blog" method="POST" enctype="multipart/form-data">
+    <h2>Add New Blog</h2>
+
+    <label for="title">Blog Title</label>
+    <input type="text" name="title" id="title" required />
+
+    <label for="content">Content</label>
+    <textarea name="content" id="content" required></textarea>
+
+    <label for="image">Featured Image</label>
+    <input type="file" name="image" id="image" accept="image/*" required />
+
+    <button type="submit">Publish Blog</button>
+  </form>
+
+</body>
+</html>
